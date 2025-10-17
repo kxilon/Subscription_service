@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'subscription_service',
+    'subscriptions',
 ]
 
 MIDDLEWARE = [
