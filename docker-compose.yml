@@ -1,0 +1,31 @@
+services:
+  web-app:
+    build:
+      context: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./django:/django
+    depends_on:
+      - database
+    environment:
+      - DB_HOST=database
+      - DB_NAME=Subscription_service
+      - DB_USER=postgres
+      - DB_PASS=postgres
+
+    command: >
+      sh -c "python manage.py runserver 0.0.0.0:8000"
+
+
+  database:
+    image: postgres:14.6-alpine
+    environment:
+      POSTGRES_DB: Subscription_service
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - "E:/PostgreSQL_data/subscription_service:/var/lib/postgresql/data"
+
