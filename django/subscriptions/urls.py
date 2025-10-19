@@ -1,7 +1,10 @@
 from django.urls import path
 
+
 from subscriptions import views
 
+app_name = 'subscriptions'
+
 urlpatterns = [
-    path('', views.ShowSubscriptions.as_view(), name="subscription")
+    path('', views.SubscriptionsAPIView.as_view(), name="subscription")
 ]
