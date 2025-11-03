@@ -28,9 +28,10 @@ class Products(models.Model):
 
 
 class Orders(models.Model):
-    product = models.ForeignKey(Products, on_delete=models.PROTECT, related_name='orders')
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="orders", verbose_name="Пользователь")
+    product = models.ForeignKey(Products, on_delete=models.CASCADE, related_name='orders')
     amount = models.PositiveIntegerField(default=1)
-    subscription = models.ForeignKey(UserSubscription, on_delete=models.PROTECT, related_name='orders')
+    subscription = models.ForeignKey(UserSubscription, on_delete=models.CASCADE, related_name='orders')
     total_price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     created_at = models.DateTimeField(auto_now_add=True)
 

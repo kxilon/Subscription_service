@@ -1,7 +1,8 @@
 services:
   web-app:
     build:
-      context: .
+      context: ./django
+      dockerfile: Dockerfile
     ports:
       - "8000:8000"
     volumes:
@@ -29,3 +30,18 @@ services:
     volumes:
       - "E:/PostgreSQL_data/subscription_service:/var/lib/postgresql/data"
 
+
+  telegram_bot:
+    build:
+      context: ./telegram_bot
+      dockerfile: Dockerfile
+    volumes:
+      - ./telegram_bot:/telegram_bot
+    depends_on:
+      - database
+    environment:
+      - DB_HOST=database
+      - DB_NAME=Subscription_service
+      - DB_USER=postgres
+      - DB_PASS=postgres
+      - TELEGRAM_TOKEN=your_bot_token_here

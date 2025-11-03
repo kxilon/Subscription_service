@@ -1,7 +1,7 @@
 FROM python:3.9-alpine3.16
 
 COPY requirements.txt /temp/requirements.txt
-COPY django /django
+COPY . /django
 WORKDIR /django
 EXPOSE 8000
 

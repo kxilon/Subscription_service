@@ -19,5 +19,8 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('subscriptions/', include('subscriptions.urls'))
+    path('api-auth/', include('rest_framework.urls')),
+    path('subs/', include('subscriptions.urls')),
+    path('prod/', include('products.urls')),
+
 ]
