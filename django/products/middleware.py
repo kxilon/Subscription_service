@@ -16,12 +16,15 @@ class ActiveSubscriptionMiddleware:
         if not request.path.startswith('/prod/orders'):
             return self._get_response(request)
 
+        if not request.user.is_authenticated:
+            return HttpResponseForbidden("пользователь не авторизован")
+
         has_subscription = UserSubscription.objects.filter(user=request.user).exists()
 
         if has_subscription:
             return self._get_response(request)
         else:
-            return HttpResponseForbidden()
+            return HttpResponseForbidden("У вас нет активной подписки")
 
 
 

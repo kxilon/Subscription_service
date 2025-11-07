@@ -1,8 +1,8 @@
 FROM python:3.11-alpine
 
 COPY requirements.txt /temp/requirements.txt
-COPY . /bot
-WORKDIR /bot
+COPY . /telegram_bot
+WORKDIR /telegram_bot
 EXPOSE 8001
 
 RUN apk add --no-cache gcc musl-dev libffi-dev openssl-dev

@@ -14,6 +14,8 @@ services:
       - DB_NAME=Subscription_service
       - DB_USER=postgres
       - DB_PASS=postgres
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
 
     command: >
       sh -c "python manage.py runserver 0.0.0.0:8000"
@@ -44,4 +46,12 @@ services:
       - DB_NAME=Subscription_service
       - DB_USER=postgres
       - DB_PASS=postgres
-      - TELEGRAM_TOKEN=your_bot_token_here
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - TELEGRAM_TOKEN=8537175768:AAErrs8SJZFp5r8lQINJAoFTkT3ffdedtRg
+
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"

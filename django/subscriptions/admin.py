@@ -4,11 +4,9 @@ from subscriptions.models import UserSubscription, Tariff
 
 class UserSubscriptionAdmin(admin.ModelAdmin):
     list_display = ("user",)
-    prepopulated_fields = {"slug": ("user",)}
 
 class TariffAdmin(admin.ModelAdmin):
     list_display = ("name",)
-    prepopulated_fields = {"slug": ("name",)}
 
 
 

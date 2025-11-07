@@ -1,3 +1,7 @@
+import json
+import os
+
+import redis
 from django.conf import settings
 from django.db import models
 
@@ -40,9 +44,27 @@ class Orders(models.Model):
 
 
     def save(self, *args, updated_total_price=False, **kwargs):
+        is_new = self.pk is None
+
         super().save(*args, **kwargs)
         if not updated_total_price:
             set_total_price(self.id)
+
+        if is_new:
+            self.order_notify()
+
+
+    def order_notify(self):
+        redis_host = os.getenv("REDIS_HOST")
+        redis_port = int(os.getenv("REDIS_PORT"))
+        r = redis.Redis(host=redis_host, port=redis_port, decode_responses=True)
+
+        message = json.dumps({
+            "user_id": self.user.id,
+            "text": "Вам пришёл новый заказ!"
+        })
+
+        r.publish("new_orders", message)
 
 
 
