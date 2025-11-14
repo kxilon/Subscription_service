@@ -18,14 +18,6 @@ class Products(models.Model):
         self.old_price = self.price
 
 
-    # def save(self, *args, **kwargs):
-    #     super().save(*args, **kwargs)
-    #     if self.__price != self.price:
-    #         for order in self.orders.all():
-    #             set_total_price(order.id)
-    #         self.__price = self.price
-
-
 
 
 class Orders(models.Model):
@@ -45,17 +37,6 @@ class Orders(models.Model):
         self.old_product_id = self.product_id
         self.old_amount = self.amount
         self.old_subscription_id = self.subscription_id
-
-
-    # def save(self, *args, updated_total_price=False, **kwargs):
-    #     is_new = self.pk is None
-    #
-    #     super().save(*args, **kwargs)
-    #     if not updated_total_price:
-    #         set_total_price(self.id)
-    #
-    #     if is_new:
-    #         self.order_notify()
 
 
 

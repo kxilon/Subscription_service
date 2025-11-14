@@ -10,8 +10,6 @@ class ActiveSubscriptionMiddleware:
         self._get_response = get_response
 
     def __call__(self, request):
-        view_name = resolve(request.path_info).view_name
-
 
         if not request.path.startswith('/prod/orders'):
             return self._get_response(request)

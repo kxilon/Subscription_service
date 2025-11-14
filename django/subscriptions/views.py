@@ -1,6 +1,5 @@
-from rest_framework import generics, viewsets
-from django.shortcuts import render
-from django.views.generic import ListView
+from rest_framework import viewsets
+
 from rest_framework.permissions import IsAuthenticated, AllowAny
 
 from subscriptions.models import UserSubscription, Tariff

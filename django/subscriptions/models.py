@@ -15,13 +15,6 @@ class Tariff(models.Model):
         super().__init__(*args, **kwargs)
         self.old_discount_percent = self.discount_percent
 
-    # def save(self, *args, **kwargs):
-    #     super().save(*args, **kwargs)
-    #     if self.__discount_percent != self.discount_percent:
-    #         from products.models import Orders
-    #         from products.tasks import set_total_price
-    #         recalculate_tariff_orders(self)
-    #         self.__discount_percent = self.discount_percent
 
 
 
