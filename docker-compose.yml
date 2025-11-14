@@ -16,6 +16,7 @@ services:
       - DB_PASS=postgres
       - REDIS_HOST=redis
       - REDIS_PORT=6379
+      - SECRET_KEY=django-insecure-@r8k=ql+e9w=jo%cu12g1(5kcbnw^^k=*8#_57+!+ik5x$=-=t
 
     command: >
       sh -c "python manage.py runserver 0.0.0.0:8000"

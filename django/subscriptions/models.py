@@ -2,7 +2,6 @@ from django.conf import settings
 from django.core.validators import MaxValueValidator
 from django.db import models
 
-from products.tasks import recalculate_tariff_orders
 
 
 class Tariff(models.Model):
@@ -14,15 +13,15 @@ class Tariff(models.Model):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.__discount_percent = self.discount_percent
+        self.old_discount_percent = self.discount_percent
 
-    def save(self, *args, **kwargs):
-        super().save(*args, **kwargs)
-        if self.__discount_percent != self.discount_percent:
-            from products.models import Orders
-            from products.tasks import set_total_price
-            recalculate_tariff_orders(self)
-            self.__discount_percent = self.discount_percent
+    # def save(self, *args, **kwargs):
+    #     super().save(*args, **kwargs)
+    #     if self.__discount_percent != self.discount_percent:
+    #         from products.models import Orders
+    #         from products.tasks import set_total_price
+    #         recalculate_tariff_orders(self)
+    #         self.__discount_percent = self.discount_percent
 
 
 
