@@ -23,20 +23,22 @@ def save_user(message):
     phone = message.text.strip()
     tg_id = message.chat.id
 
-    session = Session()
+    with Session() as session:
+        user = session.query(CustomUser).filter(CustomUser.phone == phone).first()
 
-    user = session.query(CustomUser).filter(CustomUser.phone == phone).first()
+        if not user:
+            bot.send_message(message.chat.id, "Пользователь с таким телефоном не найден")
+            return
 
-    if not user:
-        bot.send_message(message.chat.id, "Пользователь с таким телефоном не найден")
-        session.close()
-        return
+        if getattr(user, 'telegram_id', False):
+            bot.send_message(message.chat.id, "Вы уже зарегистрированы")
+            return
 
-    user.telegram_id = tg_id
-    session.commit()
-    session.close()
+        user.telegram_id = tg_id
+        session.commit()
 
-    bot.send_message(message.chat.id, "✅ Вы успешно зарегистрированы!")
+        bot.send_message(message.chat.id, "✅ Вы успешно зарегистрированы!")
+
 
 
 
@@ -48,12 +50,11 @@ def redis_listener():
     for message in pubsub.listen():
         if message["type"] != "message":
             continue
-        try:
+        with Session() as session:
             data = json.loads(message["data"])
             user_id = data.get("user_id")
             text = data.get("text")
 
-            session = Session()
             user = session.query(CustomUser).filter(CustomUser.id == user_id).first()
 
             if not user or not user.telegram_id:
@@ -61,8 +62,6 @@ def redis_listener():
 
             bot.send_message(user.telegram_id, text)
 
-        except Exception as e:
-            print(f"⚠️ Ошибка при обработке сообщения из Redis: {e}")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,4 @@
-from django.http import HttpResponse, HttpResponseNotFound, HttpResponseForbidden
-from django.urls import resolve
+from django.http import HttpResponseForbidden
 
 
 from subscriptions.models import UserSubscription
@@ -7,9 +6,9 @@ from subscriptions.models import UserSubscription
 
 class ActiveSubscriptionMiddleware:
     def __init__(self, get_response):
-        self._get_response = get_response
+        self._get_response = get_response # ссылка на след мидлвар
 
-    def __call__(self, request):
+    def __call__(self, request): # вызывается на каждый http
 
         if not request.path.startswith('/prod/orders'):
             return self._get_response(request)

@@ -1,4 +1,3 @@
-from django.shortcuts import render
 from rest_framework import viewsets
 from rest_framework.permissions import IsAuthenticated
 
@@ -15,7 +14,7 @@ class ProductViewSet(viewsets.ModelViewSet):
         if user.is_staff:
             return Products.objects.all()
 
-        return Products.objects.filter(orders__user=user).prefetch_related('orders')
+        return Products.objects.filter(orders__user=user)
 
 
 class OrderViewSet(viewsets.ModelViewSet):
